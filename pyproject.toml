@@ -1,0 +1,6 @@
+[project]
+name = "capcut-agent"
+version = "0.1.0"
+requires-python = ">=3.11,<3.12"
+dependencies = ["pycapcut==0.0.3"]
+

@@ -1,0 +1,8 @@
+.voice { margin-bottom: 12px; }
+.voice.selected { background: var(--lime); border-style: solid; }
+.voice-selection { display:flex; align-items:center; gap:14px; margin-bottom:20px; padding:14px 16px; border:1px solid var(--ink); background:white; }
+.voice-check { display:grid; place-items:center; flex:0 0 34px; height:34px; border:1px solid var(--ink); background:var(--lime); font-weight:900; }
+.voice-selection div { display:grid; min-width:0; gap:4px; }
+.voice-selection div b { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.voice-selection div span { color:#73716b; font-size:12px; }
+.voice-selection button { margin-left:auto; padding:5px 0; border:0; border-bottom:1px solid; background:none; font-weight:bold; white-space:nowrap; cursor:pointer; }

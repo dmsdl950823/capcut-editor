@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Shortform Director</title><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/revisions.css"><link rel="stylesheet" href="/spotlight.css"><link rel="stylesheet" href="/voice-upload.css">
+</head>
+<body>
+  <main>
+    <header><div class="mark">SD</div><div><p class="eyebrow">CAPCUT SHORTFORM AGENT</p><h1>소스만 올리면,<br><em>편집의 뼈대</em>가 완성됩니다.</h1></div><span id="health" class="status">연결 확인 중</span></header>
+    <nav><button class="active" data-step="1">01 소스 선택</button><button data-step="2">02 스크립트</button><button data-step="3">03 보이스</button><button data-step="4">04 CAPCUT DRAFT</button></nav>
+
+    <section id="step1" class="panel active">
+      <div class="intro"><p class="eyebrow">STEP 01</p><h2>오늘 만들 숏폼의 재료</h2><p>여러 개의 짧은 영상을 한 번에 올리세요. 음원은 편집본에서 제거됩니다.</p></div>
+      <form id="sourceForm">
+        <label class="field">메인 카테고리<select id="category" name="category" required><option value="">Notion에서 불러오는 중...</option></select></label>
+        <div class="category-block"><div class="category-heading"><b>서브 카테고리</b><span>복수 선택 가능 · 선택하지 않으면 메인 카테고리 전체</span></div><div id="subcategories" class="chips"></div></div>
+        <input id="subcategoryValues" name="subcategories" type="hidden" value="[]"><input id="referenceValues" name="selectedReferenceIds" type="hidden" value="[]">
+        <div class="reference-picker"><div class="category-heading"><b>Notion 성공 레퍼런스</b><span id="referenceSummary">메인 카테고리를 선택하세요</span></div><div class="reference-tools"><button id="selectAllReferences" type="button">전체 선택</button><button id="clearReferences" type="button">선택 해제</button></div><div id="references" class="reference-list"></div></div>
+        <div class="spotlight-picker"><div class="category-heading"><b>특정 레퍼런스 콕 집기 <i>선택사항</i></b><span>카테고리와 관계없이 DB 전체 검색</span></div><div class="spotlight-search"><input id="spotlightSearch" type="search" placeholder="레퍼런스 제목 검색"><button id="clearSpotlight" type="button">선택 취소</button></div><div id="spotlightResults" class="spotlight-results"></div><div id="spotlightSelected" class="spotlight-selected hidden"></div></div>
+        <input id="spotlightReferenceId" name="spotlightReferenceId" type="hidden" value="">
+        <label class="drop" id="drop"><input id="videos" name="videos" type="file" accept="video/*" multiple required><b>영상을 여기에 놓으세요</b><span>MP4 · MOV · 최대 30개</span></label>
+        <div id="fileList" class="files"></div><button class="primary" type="submit">영상 분석하고 스크립트 만들기 <span>→</span></button>
+      </form>
+    </section>
+
+    <section id="step2" class="panel">
+      <div class="intro"><p class="eyebrow">STEP 02</p><h2>성공 패턴을 입힌 스크립트</h2><p id="refCount"></p></div>
+      <div class="script-grid"><article><span class="tag">TITLE</span><h3 id="title"></h3><span class="tag coral">3 SEC HOOK</span><p id="hook" class="hook"></p></article><article><span class="tag">FINAL NARRATION · 직접 수정 가능</span><textarea id="script" class="narration script-editor"></textarea><button id="saveFinalScript" class="secondary save-script" type="button">최종 스크립트 저장</button></article></div>
+      <div><p class="eyebrow">EDIT RHYTHM</p><div id="timeline" class="timeline"></div></div>
+      <div class="revision"><label class="field">개선 요청 <span class="optional">선택사항</span><textarea id="feedback" placeholder="예: 첫 문장을 더 강하게, 전체 톤은 차분하게"></textarea></label><button id="regenerate" class="secondary" type="button">↻ 요청 반영해 다시 분석하기</button></div>
+      <div class="history-head"><p class="eyebrow">SCRIPT HISTORY</p><span id="generationCount">생성 1회</span></div><div id="scriptHistory" class="script-history"></div>
+      <div class="step-actions"><button class="secondary" type="button" data-back="1">← 영상 선택으로</button><button id="toVoice" class="primary">스크립트 확정하고 녹음하기 <span>→</span></button></div>
+    </section>
+
+    <section id="step3" class="panel">
+      <div class="intro"><p class="eyebrow">STEP 03</p><h2>목소리를 더하면 완성</h2><p>위 스크립트를 녹음해 업로드하세요. 음성 타이밍에 맞춰 자막과 편집본을 생성합니다.</p></div>
+      <form id="voiceForm"><label class="drop voice" id="voiceDrop"><input id="voice" name="voice" type="file" accept="audio/*,video/*" required><b id="voiceDropTitle">녹음 파일 업로드</b><span id="voiceDropHint">M4A · MP3 · WAV · MP4</span></label><div id="voiceSelection" class="voice-selection hidden" role="status" aria-live="polite"><span class="voice-check">✓</span><div><b id="voiceFileName"></b><span id="voiceFileMeta"></span></div><button id="clearVoice" type="button" aria-label="선택한 녹음 파일 제거">다시 선택</button></div><div class="step-actions"><button class="secondary" type="button" data-back="2">← 스크립트 수정</button><button class="primary" type="submit">자막 분석하고 드래프트 만들기 <span>→</span></button></div></form>
+    </section>
+    <section id="step4" class="panel"><div id="result" class="result"><p class="eyebrow">CAPCUT DRAFT READY</p><h2>CapCut 편집본이 준비됐습니다.</h2><p id="draftResult">원본 무음 컷, 녹음 음성, 자막이 각각 편집 가능한 트랙으로 생성됐습니다.</p><div class="actions"><button id="copyDraftName" class="primary" type="button">드래프트 이름 복사</button><a id="srtDownload" class="secondary" download>자막 SRT</a></div><small>CapCut을 다시 실행한 뒤 프로젝트 목록에서 위 드래프트를 여세요. 최종 검증은 CapCut에서 직접 재생해 확인합니다.</small></div><div class="step-actions result-back"><button class="secondary" type="button" data-back="3">← 다른 음성으로 다시 만들기</button></div></section>
+    <button id="reset" class="reset" type="button">처음부터 다시 시작</button>
+    <div id="loading" class="loading hidden"><div></div><b id="loadingText">분석 중입니다</b><span>대표 프레임과 성공 패턴을 읽고 있어요.</span></div>
+    <div id="toast" class="toast hidden"></div>
+  </main><script src="/app.js"></script>
+</body></html>
